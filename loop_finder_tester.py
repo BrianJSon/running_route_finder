@@ -44,7 +44,7 @@ def dfs(node, dist, path):
         length = min(d['length'] for d in edge_data.values()) # getting shortest path to next node
 
         '''
-        # optmizing - if straight line distance to goal > remaining distance, end path
+        # pruning - if straight line distance to goal > remaining distance, end path
         # great_circle - straight line distance on a sphere (earth)
         remaining = ox.distance.great_circle(G.nodes[neighbor]['y'], G.nodes[neighbor]['x'],
                                              G.nodes[start_node]['y'], G.nodes[start_node]['x'])
